@@ -1,0 +1,10 @@
+server:
+  port: 8081
+
+application:
+  name: message-broker
+
+spring:
+  output:
+    ansi:
+      enabled: ALWAYS

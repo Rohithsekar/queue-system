@@ -1,0 +1,35 @@
+services:
+  # The Broker service starts first and is depended on by the others
+  broker:
+    # 'build: .' tells Docker to look for the Dockerfile in the specified context folder.
+    build:
+      context: .
+      dockerfile: services/message-broker/Dockerfile
+    ports:
+      - "8081:8081"
+    container_name: message-broker-service
+    restart: always
+
+  # The Consumer service depends on the Broker being ready
+  consumer:
+    build:
+      context: .
+      dockerfile: services/message-consumer/Dockerfile
+    ports:
+      - "8082:8082"
+    container_name: message-consumer-service
+    depends_on:
+      - broker # Ensures the broker starts before the consumer
+    restart: always
+
+  # The Producer service typically depends on the Broker
+  producer:
+    build:
+      context: .
+      dockerfile: services/message-producer/Dockerfile
+    ports:
+      - "8080:8080"
+    container_name: message-producer-service
+    depends_on:
+      - broker # Ensures the broker starts before the producer
+    restart: always

@@ -1,0 +1,10 @@
+server:
+  port: 8082
+
+application:
+  name: message-consumer
+
+spring:
+  output:
+    ansi:
+      enabled: ALWAYS

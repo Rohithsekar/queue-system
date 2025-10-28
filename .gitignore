@@ -1,0 +1,48 @@
+IntelliJ IDEA
+
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+
+Build Artifacts
+
+Maven temporary and generated files
+
+target/
+pom.xml.tag
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+build/
+bin/
+logs/
+tmp/
+temp/
+
+Application generated files
+
+*.log
+*.sql
+*.hprof  # Heap dumps
+
+Spring Boot specific
+
+/upload-dir/
+
+Docker build files (if placed in the project root)
+
+!docker-compose.yml # Keep this if you want to track your orchestration file
+
+-----------------------------------------------------------
+
+Specific Rule for Sub-Modules:
+
+The single 'target/' rule above works for all sub-modules
+
+(common, message-broker, message-consumer, message-producer)
+
+because Git applies ignore rules recursively to all subdirectories.
+
